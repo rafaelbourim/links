@@ -10,36 +10,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400&display=swap" rel="stylesheet">
-
 </head>
 <body>
     <div id="background" class="dinamico">
       <div id="orb1" class="orb"></div>
-
       <div id="orb2" class="orb"></div>
     </div>
 
     <div id="container">
         <div id="profile">
             <img src="./assets/avatar.png" id="avatar" alt="Foto de perfil" />
-        <p id="arroba">@prof.bourim</p>
-        <p id="nome">Rafael Bourim | Matemática e Física </p>
-        
+            <p id="arroba">@prof.bourim</p>
+            <p id="nome">Rafael Bourim | Matemática e Física</p>
         </div>
+
         <ul>
           <li>
-
-            <a href="https://wa.me/5519999095655" target="_blank" class="botoes" id="botao1"> <ion-icon name="logo-whatsapp"></ion-icon> Whatsapp
+            <a href="https://wa.me/5519999095655" target="_blank" class="botoes" id="botao1">
+              <ion-icon name="logo-whatsapp"></ion-icon> Whatsapp
             </a>
-
           </li>
 
           <li> 
-            <a href="https://instagram.com/prof.bourim" target="_blank" class="botoes" id="botao2"> <ion-icon name="logo-instagram"></ion-icon> Instagram
+            <a href="https://instagram.com/prof.bourim" target="_blank" class="botoes" id="botao2">
+              <ion-icon name="logo-instagram"></ion-icon> Instagram
             </a>
-
           </li>
-
         </ul>
 
         <div id="exacta">
@@ -49,7 +45,7 @@
             <div class="hero-scene">
               <div class="hero-octa">
                 <div class="hero-octa-rot">
-                <!-- Anel orbital com ponto (apague esta linha se quiser só o octaedro) -->
+                  <!-- Anel orbital com ponto (apague esta linha se quiser só o octaedro) -->
                   <div class="hero-octa-ring"></div>
 
                   <!-- 4 faces superiores -->
@@ -70,13 +66,13 @@
               <div class="hero-shadow"></div>
             </div>
           </div>
+
           <a href="https://exacta.app.br" target="_blank" id="explorar">
-            <span id="explorar-bg"></span>
+            <span class="explorar-bg"></span>
             <span id="explore">Explore</span>
             <span id="link">https://exacta.app.br</span>
           </a>
         </div>
-
     </div>
 
     <script
@@ -89,30 +85,29 @@
     ></script>
 
     <script>
-  const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+      const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
-  if (isTouch) {
-    const botoes = document.querySelectorAll(".botoes");
+      if (isTouch) {
+        const botoes = document.querySelectorAll(".botoes, #explorar");
 
-    botoes.forEach((botao) => {
-      botao.addEventListener("click", (e) => {
-        if (!botao.classList.contains("aberto")) {
-          e.preventDefault(); // 1º toque: só abre a prévia
-          botoes.forEach((b) => b.classList.remove("aberto"));
-          botao.classList.add("aberto");
-        }
-        // 2º toque: segue o link normalmente
-      });
-    });
+        botoes.forEach((botao) => {
+          botao.addEventListener("click", (e) => {
+            if (!botao.classList.contains("aberto")) {
+              e.preventDefault(); // 1º toque: só abre a prévia
+              botoes.forEach((b) => b.classList.remove("aberto"));
+              botao.classList.add("aberto");
+            }
+            // 2º toque: segue o link normalmente
+          });
+        });
 
-    // Fecha o card se tocar fora dos botões
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".botoes")) {
-        botoes.forEach((b) => b.classList.remove("aberto"));
+        // Fecha qualquer botão aberto ao tocar fora
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".botoes, #explorar")) {
+            botoes.forEach((b) => b.classList.remove("aberto"));
+          }
+        });
       }
-    });
-  }
-</script>
-    
+    </script>
 </body>
 </html>

@@ -48,37 +48,38 @@ body * {
 }
 
 #orb1 {
-  width: 450px;
-  height: 450px;
+  width: 520px;
+  height: 520px;
   background-color: rgb(232, 206, 164);
-  top: 20%;
-  left: 60%;
+  top: 15%;
+  left: 58%;
 }
 
 #orb2 {
-  width: 350px;
-  height: 350px;
+  width: 420px;
+  height: 420px;
   background-color: rgb(216, 182, 159);
   top: 0%;
-  left: 25%;
+  left: 20%;
   animation-delay: -3s;
   animation-direction: reverse;
 }
 
 #container {
   width: 100%;
-  max-width: 560px;
+  max-width: 640px;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 36px 20px 44px;
+  justify-content: space-evenly;
+  padding: clamp(20px, 3.5dvh, 40px) 20px;
+  gap: 14px;
   text-align: center;
 }
 
 #profile {
-  padding: 12px 0 20px;
+  padding: 4px 0;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -89,28 +90,28 @@ body * {
 
 #profile img {
   display: block;
-  width: 112px;
-  height: 112px;
+  width: 128px;
+  height: 128px;
   object-fit: cover;
   margin: 0 auto;
-  border: 2px double rgba(141, 133, 117, 0.5);
+  border: 2px double rgba(141, 133, 117, 0.55);
   border-radius: 50%;
 }
 
 #profile p {
   max-width: 100%;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 #arroba {
-  color: rgba(96, 70, 44, 0.78);
-  opacity: 0.8;
+  font-size: 16px;
+  color: rgba(96, 70, 44, 0.82);
   margin-top: 4px;
 }
 
 #nome {
-  font-size: 18px;
+  font-size: 21px;
   color: rgb(42, 32, 22);
 }
 
@@ -118,13 +119,11 @@ ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  width: 100%;
-  display: flex;
+  display: inline-flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-start;
-  gap: 12px;
+  text-align: center;
   perspective: 600px;
   perspective-origin: center center;
 }
@@ -136,11 +135,11 @@ ul {
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  padding: 12px 16px;
+  margin: 5px 10px;
+  padding: 14px 22px;
   text-decoration: none;
   border-radius: 30px;
   font-weight: 500;
@@ -149,16 +148,23 @@ ul {
   border: 2px outset rgba(155, 112, 73, 0.1);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  font-size: 16px;
+  font-size: 17px;
   white-space: nowrap;
   display: inline-flex;
   transform: perspective(600px) rotateX(0deg) rotateY(0deg) translateZ(0px);
+
+  /* Transição de saída original */
   transition:
     margin 0.3s ease,
     border 0.6s ease,
     transform 1s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.4s ease,
-    padding 0.3s ease;
+    padding 0.3s;
+}
+
+.botoes ion-icon {
+  color: inherit;
+  font-size: 20px;
 }
 
 #botao1 {
@@ -169,40 +175,43 @@ ul {
   transform-origin: left center;
 }
 
-#botao1::before,
-#botao2::before {
+#botao1::before {
   content: "";
   position: absolute;
   inset: 0;
+  background-image: url(./assets/whatsapp-bg.png);
   background-size: cover;
-  background-position: center;
   border-radius: 30px;
   opacity: 0;
   transition: opacity 0.4s ease;
   z-index: -1;
 }
 
-#botao1::before {
-  background-image: url(./assets/whatsapp-bg.png);
-}
-
 #botao2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image: url(./assets/insta-bg.png);
+  background-size: cover;
+  border-radius: 30px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
 }
 
-.botoes ion-icon {
-  color: inherit;
-}
-
-/* Efeito hover apenas em dispositivos com mouse (evita estourar no toque) */
+/* Animação original de entrada e saída no PC */
 @media (hover: hover) and (pointer: fine) {
   .botoes:hover {
     border: 1.5px outset rgba(145, 92, 50, 0.5);
-    margin-left: 8px;
-    margin-right: 8px;
-    padding: 10px 100px 285px 100px;
+    margin-left: 16px;
+    margin-right: 16px;
+    padding-bottom: 285px;
+    padding-left: 100px;
+    padding-right: 100px;
+    padding-top: 10px;
     margin-bottom: 20px;
     box-shadow: 0 14px 32px rgba(52, 38, 18, 0.4);
+
     transition:
       margin 0.3s ease,
       border 0.6s ease,
@@ -229,19 +238,25 @@ ul {
   }
 }
 
-/* Prévia aberta por toque no celular/tablet */
+/* Mesma animação adaptada ao toque no celular/tablet */
 .botoes.aberto {
   border: 1.5px outset rgba(145, 92, 50, 0.5);
-  padding: 12px 56px 210px 56px;
+  padding: 12px 60px 240px 60px;
+  font-size: 18px;
   box-shadow: 0 14px 32px rgba(52, 38, 18, 0.4);
+
   transition:
-    padding 0.5s ease,
-    color 0.2s ease,
-    border 0.4s ease;
+    margin 0.3s ease,
+    border 0.6s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.1s,
+    padding-bottom 1s ease,
+    padding-left 0.5s ease,
+    padding-right 0.5s ease;
 }
 
 #botao2.aberto {
-  padding-bottom: 270px;
+  padding-bottom: 320px;
   color: white;
 }
 
@@ -251,21 +266,25 @@ ul {
 }
 
 #exacta {
-  margin-top: 24px;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 #titulo {
   color: rgb(155, 112, 73);
-  font-size: 40px;
+  font-size: 48px;
+  line-height: 1.1;
   font-family: "Manrope", "Segoe UI", Arial, sans-serif;
   font-weight: 300;
 }
 
 #subtitulo {
   color: rgba(108, 66, 42, 0.85);
-  margin-top: 4px;
-  font-size: 15px;
+  margin-top: 6px;
+  font-size: 16px;
+  letter-spacing: 0.04em;
   font-family: "Manrope", "Segoe UI", Arial, sans-serif;
   font-weight: 300;
 }
@@ -276,28 +295,29 @@ ul {
   flex-direction: row;
   max-width: 100%;
   font-family: "Manrope", "Segoe UI", Arial, sans-serif;
-  font-size: 15px;
-  border: 2px outset rgba(155, 112, 73, 0.1);
-  padding: 6px 14px;
+  font-size: 17px;
+  border: 1.5px solid rgba(155, 112, 73, 0.25);
+  padding: 10px 26px;
   border-radius: 30px;
-  background-image: radial-gradient(at 10% 10%, rgba(214, 178, 126, 0.3) 0px, transparent 40%);
+  background-color: rgba(246, 232, 205, 0.45);
+  background-image: radial-gradient(at 10% 10%, rgba(214, 178, 126, 0.35) 0px, transparent 50%);
   background-clip: border-box;
   align-items: center;
-  box-shadow: 0 14px 32px rgba(150, 93, 14, 0.1);
+  box-shadow: 0 14px 32px rgba(150, 93, 14, 0.12);
   transition:
     background 0.6s ease,
-    padding-left 1s ease,
-    padding-right 1s ease,
+    border-color 0.3s ease,
+    padding 0.3s ease,
     font-size 0.2s ease;
 }
 
 #explorar #explore {
-  margin: 5px 10px;
+  margin: 2px 8px;
 }
 
 #explorar #link {
   display: inline-block;
-  font-size: 15px;
+  font-size: 16px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -309,9 +329,9 @@ ul {
 
 @media (hover: hover) and (pointer: fine) {
   #explorar:hover {
-    font-size: 17px;
-    padding: 6px 14px;
-    border-color: rgba(132, 77, 43, 0.1);
+    font-size: 18px;
+    padding: 10px 22px;
+    border-color: rgba(132, 77, 43, 0.45);
   }
 
   #explorar:hover #link {
@@ -324,12 +344,28 @@ ul {
   }
 }
 
+/* Prévia do botão Explore aberta por toque no celular/tablet */
+#explorar.aberto {
+  font-size: 18px;
+  padding: 10px 22px;
+  border-color: rgba(132, 77, 43, 0.45);
+}
+
+#explorar.aberto #link {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  width: 18ch;
+  margin-left: 8px;
+  transition: width 0.4s steps(21), opacity 0.1s ease 0s, visibility 0s 0s, margin-left 0.3s ease;
+}
+
 .octaedro-wrapper {
   position: relative;
   width: 100%;
-  max-width: 25rem;
-  height: 20rem;
-  margin: 0 auto;
+  max-width: 28rem;
+  height: clamp(17rem, 33dvh, 22.5rem);
+  margin: 4px auto;
   perspective-origin: 60% 40%;
   filter: drop-shadow(0 0 14px rgba(191, 144, 88, 0.32));
 }
@@ -348,7 +384,7 @@ ul {
   width: 15rem;
   height: 15rem;
   transform-style: preserve-3d;
-  transform: rotateX(-16deg);
+  transform: scale3d(1.12, 1.12, 1.12) rotateX(-16deg);
 }
 
 .hero-octa-rot {
@@ -415,36 +451,58 @@ ul {
 .hero-shadow {
   position: absolute;
   left: 50%;
-  top: 76%;
+  top: 78%;
   width: 15rem;
   height: 2.5rem;
   margin-left: -7.5rem;
   background: radial-gradient(ellipse, rgba(52, 38, 18, 0.22), transparent 70%);
   filter: blur(6px);
+  transform: scale(1.12);
+}
+
+/* Ajuste para notebooks com tela mais baixa */
+@media (min-width: 481px) and (max-height: 760px) {
+  #profile img {
+    width: 104px;
+    height: 104px;
+  }
+
+  .octaedro-wrapper {
+    height: 15.5rem;
+  }
+
+  .hero-octa {
+    transform: scale3d(0.92, 0.92, 0.92) rotateX(-16deg);
+  }
+
+  .hero-shadow {
+    transform: scale(0.92);
+  }
 }
 
 /* Ajustes para telas de celular */
 @media (max-width: 480px) {
   #container {
-    padding: 20px 16px 28px;
+    padding: 18px 14px 24px;
+    gap: 10px;
   }
 
   #profile {
-    padding: 4px 0 14px;
+    padding: 0;
     gap: 6px;
   }
 
   #profile img {
-    width: 92px;
-    height: 92px;
+    width: 106px;
+    height: 106px;
   }
 
   #arroba {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   #nome {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   ul {
@@ -453,33 +511,64 @@ ul {
   }
 
   .botoes {
-    padding: 10px 14px;
-    font-size: 15px;
-  }
-
-  #exacta {
-    margin-top: 18px;
+    margin: 4px 0;
+    padding: 13px 18px;
+    font-size: 16px;
   }
 
   #titulo {
-    font-size: 32px;
+    font-size: 38px;
   }
 
   #subtitulo {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .octaedro-wrapper {
-    height: 13.5rem;
+    height: clamp(14.5rem, 29dvh, 17.5rem);
   }
 
   .hero-octa {
-    transform: scale3d(0.58, 0.58, 0.58) rotateX(-16deg);
+    transform: scale3d(0.74, 0.74, 0.74) rotateX(-16deg);
   }
 
   .hero-shadow {
-    transform: scale(0.58);
-    top: 82%;
+    transform: scale(0.74);
+    top: 81%;
+  }
+
+  #explorar {
+    font-size: 16px;
+    padding: 9px 28px;
+  }
+
+  #explorar.aberto {
+    font-size: 15px;
+    padding: 9px 16px;
+  }
+
+  #explorar.aberto #link {
+    font-size: 14px;
+  }
+}
+
+/* Celulares com tela mais baixa (ex.: iPhone SE / Android compacto) */
+@media (max-width: 480px) and (max-height: 700px) {
+  #profile img {
+    width: 88px;
+    height: 88px;
+  }
+
+  .octaedro-wrapper {
+    height: 13rem;
+  }
+
+  .hero-octa {
+    transform: scale3d(0.64, 0.64, 0.64) rotateX(-16deg);
+  }
+
+  .hero-shadow {
+    transform: scale(0.64);
   }
 }
 
