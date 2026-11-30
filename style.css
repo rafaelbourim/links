@@ -15,7 +15,7 @@ body * {
 }
 
 .dinamico {
-  position: fixed; 
+  position: absolute; 
   inset: 0;
   z-index: -1;
   overflow: hidden;
@@ -103,6 +103,7 @@ ul {
   margin: 0;
   padding: 0;
   display: inline-flex;
+  flex-direction: row;
   text-align: center;
 
   perspective: 600px;
