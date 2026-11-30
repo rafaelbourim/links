@@ -132,6 +132,7 @@ ul {
 .botoes {
   position: relative;
   z-index: 1;
+  overflow: hidden;
   background-image: radial-gradient(at 10% 10%, rgba(214, 178, 126, 0.5) 0px, transparent 40%);
   background-position: center;
   background-size: cover;
@@ -154,18 +155,19 @@ ul {
   display: inline-flex;
   transform: perspective(600px) rotateX(0deg) rotateY(0deg) translateZ(0px);
 
-  /* Transição de saída original */
+  /* Transição de saída */
   transition:
     margin 0.3s ease,
     border 0.6s ease,
     transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.4s ease,
+    color 0.35s ease,
     padding 0.3s;
 }
 
 .botoes ion-icon {
   color: inherit;
   font-size: 20px;
+  transition: opacity 0.25s ease;
 }
 
 #botao1 {
@@ -176,37 +178,33 @@ ul {
   transform-origin: left center;
 }
 
-#botao1::before {
+#botao1::before,
+#botao2::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image: url(./assets/whatsapp-bg.png);
+  inset: -1px;
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  border-radius: 28px;
+  border-radius: inherit;
   opacity: 0;
   transition: opacity 0.4s ease;
   z-index: -1;
 }
 
+#botao1::before {
+  background-image: url(./assets/whatsapp-bg.png);
+}
+
 #botao2::before {
-  content: "";
-  position: absolute;
-  inset: 0;
   background-image: url(./assets/insta-bg.png);
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  border-radius: 28px;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  z-index: -1;
 }
 
 /* Animação original de entrada e saída no PC */
 @media (hover: hover) and (pointer: fine) {
   .botoes:hover {
+    z-index: 10;
+    color: transparent;
     border: 1.5px outset rgba(145, 92, 50, 0.5);
     margin-left: 16px;
     margin-right: 16px;
@@ -221,10 +219,14 @@ ul {
       margin 0.3s ease,
       border 0.6s ease,
       transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-      color 0.1s,
+      color 0.2s ease,
       padding-bottom 1s ease,
       padding-left 0.5s ease,
       padding-right 0.5s ease;
+  }
+
+  .botoes:hover ion-icon {
+    opacity: 0;
   }
 
   #botao1:hover {
@@ -234,7 +236,6 @@ ul {
   #botao2:hover {
     padding-bottom: 400px;
     transform: perspective(1000px) rotateY(-20deg);
-    color: white;
   }
 
   #botao1:hover::before,
@@ -245,6 +246,8 @@ ul {
 
 /* Mesma animação com perspectiva 3D no toque (tablet/celular) */
 .botoes.aberto {
+  z-index: 10;
+  color: transparent;
   border: 1.5px outset rgba(145, 92, 50, 0.5);
   margin-left: 16px;
   margin-right: 16px;
@@ -259,10 +262,14 @@ ul {
     margin 0.3s ease,
     border 0.6s ease,
     transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.1s,
+    color 0.2s ease,
     padding-bottom 1s ease,
     padding-left 0.5s ease,
     padding-right 0.5s ease;
+}
+
+.botoes.aberto ion-icon {
+  opacity: 0;
 }
 
 #botao1.aberto {
@@ -272,7 +279,6 @@ ul {
 #botao2.aberto {
   padding-bottom: 400px;
   transform: perspective(1000px) rotateY(-20deg);
-  color: white;
 }
 
 #botao1.aberto::before,
