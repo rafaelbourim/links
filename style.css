@@ -121,7 +121,8 @@ ul {
   padding: 0;
   display: inline-flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: flex-start;
   justify-content: center;
   text-align: center;
   perspective: 600px;
@@ -238,11 +239,16 @@ ul {
   }
 }
 
-/* Mesma animação adaptada ao toque no celular/tablet */
+/* Mesma animação com perspectiva 3D no toque (celular/tablet) */
 .botoes.aberto {
   border: 1.5px outset rgba(145, 92, 50, 0.5);
-  padding: 12px 60px 240px 60px;
-  font-size: 18px;
+  margin-left: 16px;
+  margin-right: 16px;
+  padding-bottom: 285px;
+  padding-left: 100px;
+  padding-right: 100px;
+  padding-top: 10px;
+  margin-bottom: 20px;
   box-shadow: 0 14px 32px rgba(52, 38, 18, 0.4);
 
   transition:
@@ -255,8 +261,13 @@ ul {
     padding-right 0.5s ease;
 }
 
+#botao1.aberto {
+  transform: perspective(900px) rotateY(20deg);
+}
+
 #botao2.aberto {
-  padding-bottom: 320px;
+  padding-bottom: 400px;
+  transform: perspective(1000px) rotateY(-20deg);
   color: white;
 }
 
@@ -483,7 +494,7 @@ ul {
 /* Ajustes para telas de celular */
 @media (max-width: 480px) {
   #container {
-    padding: 18px 14px 24px;
+    padding: 18px 12px 24px;
     gap: 10px;
   }
 
@@ -507,13 +518,28 @@ ul {
 
   ul {
     flex-direction: row;
-    gap: 10px;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .botoes {
     margin: 4px 0;
-    padding: 13px 18px;
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  .botoes.aberto {
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 10px;
+    padding-left: 32px;
+    padding-right: 32px;
+    padding-bottom: 240px;
     font-size: 16px;
+  }
+
+  #botao2.aberto {
+    padding-bottom: 300px;
   }
 
   #titulo {
