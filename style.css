@@ -182,7 +182,9 @@ ul {
   inset: 0;
   background-image: url(./assets/whatsapp-bg.png);
   background-size: cover;
-  border-radius: 30px;
+  background-position: center center;
+  background-repeat: no-repeat;
+  border-radius: 28px;
   opacity: 0;
   transition: opacity 0.4s ease;
   z-index: -1;
@@ -194,7 +196,9 @@ ul {
   inset: 0;
   background-image: url(./assets/insta-bg.png);
   background-size: cover;
-  border-radius: 30px;
+  background-position: center center;
+  background-repeat: no-repeat;
+  border-radius: 28px;
   opacity: 0;
   transition: opacity 0.4s ease;
   z-index: -1;
@@ -239,7 +243,7 @@ ul {
   }
 }
 
-/* Mesma animação com perspectiva 3D no toque (celular/tablet) */
+/* Mesma animação com perspectiva 3D no toque (tablet/celular) */
 .botoes.aberto {
   border: 1.5px outset rgba(145, 92, 50, 0.5);
   margin-left: 16px;
@@ -528,18 +532,19 @@ ul {
     font-size: 15px;
   }
 
+  /* Proporção final dos cards no mobile (1:1 no WhatsApp e 1:1.38 no Instagram) sem quebrar linha */
   .botoes.aberto {
     margin-left: 0;
     margin-right: 0;
     padding-top: 10px;
-    padding-left: 32px;
-    padding-right: 32px;
-    padding-bottom: 240px;
+    padding-left: 54px;
+    padding-right: 54px;
+    padding-bottom: 184px;
     font-size: 16px;
   }
 
   #botao2.aberto {
-    padding-bottom: 300px;
+    padding-bottom: 260px;
   }
 
   #titulo {
@@ -575,6 +580,25 @@ ul {
 
   #explorar.aberto #link {
     font-size: 14px;
+  }
+}
+
+/* Celulares mais estreitos (ex.: 360px / iPhone SE) */
+@media (max-width: 380px) {
+  .botoes {
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  .botoes.aberto {
+    padding-left: 44px;
+    padding-right: 44px;
+    padding-bottom: 164px;
+    font-size: 15px;
+  }
+
+  #botao2.aberto {
+    padding-bottom: 232px;
   }
 }
 
