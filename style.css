@@ -6,7 +6,7 @@
 
 html {
   background-color: rgb(251, 241, 219);
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 body {
@@ -14,7 +14,7 @@ body {
   width: 100%;
   background-color: rgb(251, 241, 219);
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: hidden;
   display: flex;
   justify-content: center;
 }
@@ -72,7 +72,6 @@ body * {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-evenly;
   padding: clamp(20px, 3.5dvh, 40px) 20px;
   gap: 14px;
   text-align: center;
@@ -220,9 +219,9 @@ ul {
       border 0.6s ease,
       transform 1s cubic-bezier(0.22, 1, 0.36, 1),
       color 0.2s ease,
-      padding-bottom 1s ease,
-      padding-left 0.5s ease,
-      padding-right 0.5s ease;
+      padding-bottom 0.6s ease,
+      padding-left 0.2s ease,
+      padding-right 0.2s ease;
   }
 
   .botoes:hover ion-icon {
@@ -264,9 +263,9 @@ ul {
     border 0.6s ease,
     transform 1s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.2s ease,
-    padding-bottom 1s ease,
-    padding-left 0.5s ease,
-    padding-right 0.5s ease;
+    padding-bottom 0.6s ease,
+    padding-left 0.2s ease,
+    padding-right 0.2s ease;
 }
 
 .botoes.aberto ion-icon {
@@ -330,7 +329,7 @@ ul {
   transition:
     background 0.6s ease,
     border-color 0.3s ease,
-    padding 0.3s ease,
+    padding 0.2s ease,
     font-size 0.2s ease;
 }
 
@@ -347,7 +346,7 @@ ul {
   overflow: hidden;
   width: 0ch;
   white-space: nowrap;
-  transition: width 0.4s steps(21), opacity 0.1s ease 0.4s, visibility 0s 0.45s, margin-left 0.3s ease;
+  transition: width 0.2s steps(21), opacity 0.1s ease 0.2s, visibility 0s 0.45s, margin-left 0.3s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -363,7 +362,7 @@ ul {
     pointer-events: auto;
     width: 18ch;
     margin-left: 8px;
-    transition: width 0.4s steps(21), opacity 0.1s ease 0s, visibility 0s 0s, margin-left 0.3s ease;
+    transition: width 0.2s steps(21), opacity 0.1s ease 0s, visibility 0s 0s, margin-left 0.3s ease;
   }
 }
 
@@ -380,7 +379,7 @@ ul {
   pointer-events: auto;
   width: 18ch;
   margin-left: 8px;
-  transition: width 0.4s steps(21), opacity 0.1s ease 0s, visibility 0s 0s, margin-left 0.3s ease;
+  transition: width 0.2s steps(21), opacity 0.1s ease 0s, visibility 0s 0s, margin-left 0.3s ease;
 }
 
 .octaedro-wrapper {
