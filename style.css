@@ -273,7 +273,7 @@ ul {
 
 #botao1.aberto {
   transform: perspective(900px) rotateY(20deg);
-  padding-bottom: 300px;
+  padding-bottom: 285px;
 }
 
 #botao2.aberto {
