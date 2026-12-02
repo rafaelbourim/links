@@ -250,7 +250,7 @@ ul {
   border: 1.5px outset rgba(145, 92, 50, 0.5);
   margin-left: 16px;
   margin-right: 16px;
-  padding-bottom: 285px;
+  padding-bottom: 290px;
   padding-left: 100px;
   padding-right: 100px;
   padding-top: 10px;
@@ -273,7 +273,6 @@ ul {
 
 #botao1.aberto {
   transform: perspective(900px) rotateY(20deg);
-  padding-bottom: 20px;
 }
 
 #botao2.aberto {
